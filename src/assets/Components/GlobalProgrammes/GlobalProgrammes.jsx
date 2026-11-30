@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import './GlobalProgrammes.css';
-import GDOP_Dec from '../../images/GDOP_Dec.jpeg';
+import GDOP_Dec from '../../images/GDOP_Dec.png';
 import CommunionService_Dec from '../../images/CommunionService_Dec.jpeg';
 import { client } from '../../../sanity/client';
 import { urlFor } from '../../../sanity/image';
