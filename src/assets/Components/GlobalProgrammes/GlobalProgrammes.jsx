@@ -1,26 +1,22 @@
 import { useState, useEffect } from 'react';
 import './GlobalProgrammes.css';
-import GPAF_Nov from '../../images/posters/GPAF_Nov.jpeg';
-<<<<<<< HEAD
-import GlobalCommunion_Nov from '../../images/GlobalCommunion_Nov.png';
+import GDOP_Dec from '../../images/GDOP_Dec.jpeg';
+import CommunionService_Dec from '../../images/CommunionService_Dec.jpeg';
 import { client } from '../../../sanity/client';
 import { urlFor } from '../../../sanity/image';
 import { GLOBAL_PROGRAMS_QUERY } from '../../../sanity/queries';
-=======
-import PraiseNight_Nov from '../../images/posters/PraiseNight_Nov.png';
->>>>>>> fe7ab48 (Update Global Programmes and add Praise Night poster)
 
 const LOCAL_PROGRAMS = [
   {
     id: 1,
-    image: OCT_GPAF,
-    title: 'Global Prayer And Fasting with Pastor Chris',
+    image: GDOP_Dec,
+    title: 'Global Day Of Prayer with Pastor Chris',
     badge: 'LIVE BROADCAST',
     isSpecialModal: false
   },
   {
     id: 2,
-    image: GlobalCommunion_Nov,
+    image: CommunionService_Dec,
     title: 'Global Communion Service with Pastor Chris',
     badge: 'LIVE BROADCAST',
     isSpecialModal: true
@@ -28,7 +24,6 @@ const LOCAL_PROGRAMS = [
 ];
 
 const GlobalPrograms = ({ onOpenHealingStreams }) => {
-<<<<<<< HEAD
   const [programs, setPrograms] = useState(LOCAL_PROGRAMS);
 
   useEffect(() => {
@@ -40,7 +35,7 @@ const GlobalPrograms = ({ onOpenHealingStreams }) => {
             id: item._id || idx + 1,
             title: item.title,
             badge: item.badge || 'LIVE BROADCAST',
-            image: item.image ? urlFor(item.image).url() : LOCAL_PROGRAMS[idx]?.image,
+            image: LOCAL_PROGRAMS[idx]?.image || (item.image ? urlFor(item.image).url() : undefined),
             linkUrl: item.linkUrl,
             isSpecialModal: idx === 1 || item.title?.toLowerCase().includes('communion') || item.title?.toLowerCase().includes('healing'),
           }));
@@ -51,28 +46,6 @@ const GlobalPrograms = ({ onOpenHealingStreams }) => {
         console.error('Sanity global programs fetch error:', err);
       });
   }, []);
-
-=======
-  const programs = [
-    {
-      id: 1,
-      image: PraiseNight_Nov,
-      title: 'Praise Night with Pastor Chris',
-      badge: 'LIVE BROADCAST',
-      isSpecialModal: true
-    },
-    
-   {
-      id: 2,
-      image: GPAF_Nov,
-      title: 'Global Prayer And Fasting with Pastor Chris',
-      badge: 'LIVE BROADCAST',
-      isSpecialModal: false
-    },
-    
-
-  ];
->>>>>>> 6e40d3591cabbf73006d16c5cc4772500d9ed637
 
   return (
     <section className="global-programs-section">

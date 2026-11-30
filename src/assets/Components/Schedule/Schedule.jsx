@@ -1,13 +1,9 @@
 import React, { useEffect, useState, useRef } from 'react';
 import './Schedule.css';
-<<<<<<< HEAD
-import { scheduleData, categories, getSlotStartMinutes } from '../../data/scheduleData';
+import { getScheduleForDay, getScheduleDateForDay, categories, getSlotStartMinutes } from '../../data/scheduleData';
 import { client } from '../../../sanity/client';
 import { urlFor } from '../../../sanity/image';
 import { SCHEDULE_ITEMS_QUERY } from '../../../sanity/queries';
-=======
-import { getScheduleForDay, getScheduleDateForDay, categories, getSlotStartMinutes } from '../../data/scheduleData';
->>>>>>> 6e40d3591cabbf73006d16c5cc4772500d9ed637
 
 const getIndiaDay = () => new Date().toLocaleDateString('en-US', { weekday: 'long', timeZone: 'Asia/Kolkata' });
 
@@ -116,13 +112,9 @@ const Schedule = ({ onOpenHealingStreams }) => {
     setReminderSet(prev => ({ ...prev, [id]: !prev[id] }));
   };
 
-<<<<<<< HEAD
   const currentList = (sanitySchedule[selectedDay] && sanitySchedule[selectedDay].length > 0)
     ? sanitySchedule[selectedDay]
-    : (scheduleData[selectedDay] || []);
-=======
-  const currentList = getScheduleForDay(selectedDay, getScheduleDateForDay(selectedDay, currentTime));
->>>>>>> 6e40d3591cabbf73006d16c5cc4772500d9ed637
+    : getScheduleForDay(selectedDay, getScheduleDateForDay(selectedDay, currentTime));
   const currentDay = currentTime.toLocaleDateString('en-US', { weekday: 'long' });
   const currentSlot = selectedDay === currentDay
     ? getCurrentSlot(currentList, currentTime.getHours() * 60 + currentTime.getMinutes())
