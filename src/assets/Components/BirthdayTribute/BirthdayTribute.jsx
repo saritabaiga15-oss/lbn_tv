@@ -14,6 +14,11 @@ const LOCAL_TRIBUTE = {
   linkUrl: null,
 };
 
+const resolveTributeText = (value, fallback) => {
+  const trimmed = value?.trim();
+  return trimmed && trimmed.toLowerCase() !== 'birthday tribute' ? trimmed : fallback;
+};
+
 const BirthdayTribute = () => {
   const [tributes, setTributes] = useState([LOCAL_TRIBUTE]);
 
@@ -24,8 +29,8 @@ const BirthdayTribute = () => {
         if (data && data.length > 0) {
           const mapped = data.map((item, idx) => ({
             id: item._id || idx + 1,
-            title: item.title || LOCAL_TRIBUTE.title,
-            badge: item.badge || LOCAL_TRIBUTE.badge,
+            title: resolveTributeText(item.title, LOCAL_TRIBUTE.title),
+            badge: resolveTributeText(item.badge, LOCAL_TRIBUTE.badge),
             personName: item.personName || LOCAL_TRIBUTE.personName,
             linkUrl: item.linkUrl || null,
             image: item.image ? urlFor(item.image).url() : LOCAL_TRIBUTE.image,
