@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import './GlobalProgrammes.css';
-import GDOP_Dec from '../../images/GDOP_Dec.png';
-import CommunionService_Dec from '../../images/CommunionService_Dec.jpeg';
+import GlobalDayOfPrayerAndFasting from '../../images/GlobalDayOf_Prayer&Fasting.jpeg';
 import { client } from '../../../sanity/client';
 import { urlFor } from '../../../sanity/image';
 import { GLOBAL_PROGRAMS_QUERY } from '../../../sanity/queries';
@@ -9,18 +8,12 @@ import { GLOBAL_PROGRAMS_QUERY } from '../../../sanity/queries';
 const LOCAL_PROGRAMS = [
   {
     id: 1,
-    image: GDOP_Dec,
-    title: 'Global Day Of Prayer with Pastor Chris',
+    image: GlobalDayOfPrayerAndFasting,
+    title: 'Global Day Of Prayer And Fasting  with Pastor Chris',
     badge: 'LIVE BROADCAST',
     isSpecialModal: false
   },
-  {
-    id: 2,
-    image: CommunionService_Dec,
-    title: 'Global Communion Service with Pastor Chris',
-    badge: 'LIVE BROADCAST',
-    isSpecialModal: true
-  },
+
 ];
 
 const GlobalPrograms = ({ onOpenHealingStreams }) => {
@@ -35,7 +28,7 @@ const GlobalPrograms = ({ onOpenHealingStreams }) => {
             id: item._id || idx + 1,
             title: item.title,
             badge: item.badge || 'LIVE BROADCAST',
-            image: LOCAL_PROGRAMS[idx]?.image || (item.image ? urlFor(item.image).url() : undefined),
+            image: item.image ? urlFor(item.image).url() : LOCAL_PROGRAMS[idx]?.image,
             linkUrl: item.linkUrl,
             isSpecialModal: idx === 1 || item.title?.toLowerCase().includes('communion') || item.title?.toLowerCase().includes('healing'),
           }));
@@ -99,7 +92,7 @@ const GlobalPrograms = ({ onOpenHealingStreams }) => {
         </div>
       </div>
     </section>
-    
+
   );
 };
 

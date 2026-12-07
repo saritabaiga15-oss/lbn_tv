@@ -1,0 +1,227 @@
+/* ── Birthday Tribute Section ── */
+.birthday-section {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 48%, rgba(88, 44, 140, 0.16), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 50% 15%, rgba(207, 168, 96, 0.08), transparent 65%),
+    var(--bg-dark);
+  padding: 60px 0 72px 0;
+  width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  position: relative;
+  z-index: 5;
+}
+
+.birthday-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.birthday-item + .birthday-item {
+  margin-top: 56px;
+}
+
+/* ── Header ── */
+.birthday-header {
+  text-align: center;
+  max-width: 840px;
+  margin: 0 auto 28px auto;
+}
+
+.birthday-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.birthday-eyebrow-line {
+  width: 36px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-gold));
+  opacity: 0.75;
+}
+
+.birthday-eyebrow-line:last-child {
+  background: linear-gradient(90deg, var(--accent-gold), transparent);
+}
+
+.birthday-label {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: var(--accent-gold);
+  text-transform: uppercase;
+}
+
+.birthday-title {
+  font-family: var(--font-title);
+  font-size: clamp(1.35rem, 2.2vw, 2.05rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  background: linear-gradient(180deg, #ffffff 30%, #f3dfb3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 4px 24px rgba(207, 168, 96, 0.12);
+}
+
+/* ── Showcase Banner Matched to Title Width ── */
+.birthday-showcase {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 840px;
+}
+
+.birthday-glow {
+  position: absolute;
+  inset: 8% 4%;
+  background: radial-gradient(
+    circle at center,
+    rgba(207, 168, 96, 0.24) 0%,
+    rgba(104, 52, 168, 0.2) 48%,
+    transparent 75%
+  );
+  filter: blur(34px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.birthday-banner-card {
+  display: block;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 8px;
+  border-radius: 18px;
+  background: linear-gradient(
+    145deg,
+    rgba(207, 168, 96, 0.34),
+    rgba(24, 16, 40, 0.85) 45%,
+    rgba(207, 168, 96, 0.22)
+  );
+  border: 1px solid rgba(207, 168, 96, 0.42);
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.78),
+    0 0 32px rgba(207, 168, 96, 0.18),
+    inset 0 1px 0 rgba(255, 240, 200, 0.25);
+  transition:
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.45s ease,
+    border-color 0.45s ease;
+}
+
+.birthday-banner-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(232, 196, 122, 0.78);
+  box-shadow:
+    0 28px 56px rgba(0, 0, 0, 0.85),
+    0 0 42px rgba(207, 168, 96, 0.28),
+    inset 0 1px 0 rgba(255, 240, 200, 0.38);
+}
+
+.birthday-banner-wrapper {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #090612;
+  line-height: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.birthday-banner-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.birthday-banner-card:hover .birthday-banner-img {
+  transform: scale(1.015);
+}
+
+/* ========================================= */
+/* RESPONSIVE DESIGN ADJUSTMENTS             */
+/* ========================================= */
+
+@media (max-width: 768px) {
+  .birthday-section {
+    padding: 44px 0 52px 0;
+  }
+
+  .birthday-container {
+    padding: 0 16px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .birthday-header {
+    margin-bottom: 22px;
+  }
+
+  .birthday-eyebrow {
+    gap: 10px;
+  }
+
+  .birthday-eyebrow-line {
+    width: 22px;
+  }
+
+  .birthday-title {
+    font-size: clamp(1.25rem, 4.4vw, 1.75rem);
+    letter-spacing: 0.03em;
+  }
+
+  .birthday-banner-card {
+    padding: 6px;
+    border-radius: 14px;
+  }
+
+  .birthday-banner-wrapper {
+    border-radius: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .birthday-section {
+    padding: 36px 0 42px 0;
+  }
+
+  .birthday-container {
+    padding: 0 10px;
+  }
+
+  .birthday-header {
+    margin-bottom: 18px;
+  }
+
+  .birthday-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+  }
+
+  .birthday-eyebrow-line {
+    width: 16px;
+  }
+
+  .birthday-title {
+    font-size: 1.18rem;
+  }
+
+  .birthday-banner-card {
+    padding: 5px;
+    border-radius: 12px;
+  }
+
+  .birthday-banner-wrapper {
+    border-radius: 8px;
+  }
+}
