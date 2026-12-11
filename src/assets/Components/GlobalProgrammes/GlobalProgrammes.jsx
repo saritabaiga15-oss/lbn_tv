@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import './GlobalProgrammes.css';
 import GlobalDayOfPrayerAndFasting from '../../images/GlobalDayOf_Prayer&Fasting.jpeg';
+import NewYearsEveService from '../../images/NewYearsEveService.jpeg';
 import { client } from '../../../sanity/client';
 import { urlFor } from '../../../sanity/image';
 import { GLOBAL_PROGRAMS_QUERY } from '../../../sanity/queries';
@@ -10,6 +11,14 @@ const LOCAL_PROGRAMS = [
     id: 1,
     image: GlobalDayOfPrayerAndFasting,
     title: 'Global Day Of Prayer And Fasting  with Pastor Chris',
+    badge: 'LIVE BROADCAST',
+    isSpecialModal: false
+  },
+
+   {
+    id: 2,
+    image: NewYearsEveService,
+    title: 'New Years Eve Service with Pastor Chris',
     badge: 'LIVE BROADCAST',
     isSpecialModal: false
   },

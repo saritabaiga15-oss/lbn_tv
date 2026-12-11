@@ -48,22 +48,22 @@
 .features-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 30px;
+  gap: 24px;
 }
 
 .features-card {
-  background-color: var(--bg-card);
-  border: 1px solid rgba(255, 255, 255, 0.04);
-  border-radius: 6px;
-  padding: 40px 30px;
-  min-height: 280px;
+  background: radial-gradient(circle at 85% 92%, rgba(var(--accent-gold-rgb), 0.16) 0%, rgba(var(--accent-gold-rgb), 0.05) 42%, #0d0d10 75%);
+  border: 1px solid rgba(var(--accent-gold-rgb), 0.28);
+  border-radius: 16px;
+  padding: 36px 28px 28px;
+  min-height: 370px;
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
   transition: var(--transition-smooth);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
 }
 
 /* Hover effects with specific blue, red, and gold accent glow styles */
@@ -91,19 +91,29 @@
   font-family: var(--font-title);
   font-size: 1.5rem;
   font-weight: 700;
+  line-height: 1.2;
   letter-spacing: 0.03em;
   color: var(--text-primary);
   margin-bottom: 15px;
   text-transform: uppercase;
+  transition: var(--transition-smooth);
 }
 
-.features-card.accent-blue:hover .features-card-title { color: var(--accent-blue); }
-.features-card.accent-red:hover .features-card-title { color: var(--accent-red); }
-.features-card.accent-gold:hover .features-card-title { color: var(--accent-gold); }
+.features-card.accent-blue:hover .features-card-title {
+  color: var(--accent-blue);
+}
+
+.features-card.accent-red:hover .features-card-title {
+  color: var(--accent-red);
+}
+
+.features-card.accent-gold:hover .features-card-title {
+  color: var(--accent-gold);
+}
 
 .features-card-desc {
   font-family: var(--font-sans);
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   line-height: 1.65;
   color: var(--text-muted);
 }
@@ -111,19 +121,34 @@
 /* Icon box on bottom right */
 .features-card-icon-box {
   align-self: flex-end;
-  color: var(--text-muted);
-  opacity: 0.25;
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(var(--accent-gold-rgb), 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-gold);
+  opacity: 1;
   transition: var(--transition-smooth);
-  margin-top: 20px;
+  margin-top: 24px;
 }
 
-.features-card:hover .features-card-icon-box {
-  opacity: 0.85;
+.features-card.accent-blue:hover .features-card-icon-box {
+  color: var(--accent-blue);
+  border-color: rgba(var(--accent-blue-rgb), 0.35);
 }
 
-.features-card.accent-blue:hover .features-card-icon-box { color: var(--accent-blue); }
-.features-card.accent-red:hover .features-card-icon-box { color: var(--accent-red); }
-.features-card.accent-gold:hover .features-card-icon-box { color: var(--accent-gold); }
+.features-card.accent-red:hover .features-card-icon-box {
+  color: var(--accent-red);
+  border-color: rgba(var(--accent-red-rgb), 0.35);
+}
+
+.features-card.accent-gold:hover .features-card-icon-box {
+  color: var(--accent-gold);
+  border-color: rgba(var(--accent-gold-rgb), 0.35);
+}
 
 /* Responsive adjustments */
 @media (max-width: 1024px) {
@@ -178,9 +203,9 @@
   }
 
   .features-card {
-    padding: 18px 14px;
-    min-height: 200px;
-    border-radius: 8px;
+    padding: 20px 14px 16px;
+    min-height: 210px;
+    border-radius: 12px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -204,14 +229,17 @@
   }
 
   .features-card-icon-box {
-    margin-top: 12px;
+    margin-top: 14px;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
     align-self: flex-end;
-    opacity: 0.35;
+    opacity: 1;
   }
 
   .features-card-icon-box svg {
-    width: 28px;
-    height: 28px;
+    width: 20px;
+    height: 20px;
   }
 }
 
@@ -240,9 +268,9 @@
   }
 
   .features-card {
-    padding: 14px 10px;
-    min-height: 185px;
-    border-radius: 6px;
+    padding: 16px 12px 14px;
+    min-height: 195px;
+    border-radius: 10px;
   }
 
   .features-card-title {
@@ -257,12 +285,15 @@
   }
 
   .features-card-icon-box {
-    margin-top: 8px;
+    margin-top: 10px;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
   }
 
   .features-card-icon-box svg {
-    width: 24px;
-    height: 24px;
+    width: 18px;
+    height: 18px;
   }
 }
 
